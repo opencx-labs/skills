@@ -115,6 +115,15 @@ reconciles persisted history and human replies. Layout and delivery are independ
   marks. A headless browser shell needs `useUnreadViewing` below its trigger
   provider; native shells must report actual viewing through `unreadCtx` instead
   of mounting the browser hook. Opening a list does not mark its rows read.
+- 5.16.4 adds a visible reply boundary for Guaranteed Delivery. Browser shells
+  pair `useUnreadViewing` with `useUnreadTranscript(scrollRef, ready)` and place
+  its returned ref on a one-pixel element after the final rendered reply.
+  Set `ready` false while history is hidden by an overlay. Filtered renderers
+  and native shells report `setViewingSessionId(sessionId, lastVisibleMessageUuid)`
+  using a server-persisted public AI, agent or workflow reply ID, never a
+  customer message or client-generated placeholder. Pass a null message ID when
+  none is visible; clear the session ID when hidden. Omitting the boundary keeps
+  legacy session-level reads, which can suppress fallback for unseen replies.
 - 5.4.1 restores `lastAIResMightSolveUserIssue` after completed streamed replies
   when the backend supplies the verdict. An accepted send resets it; aborted,
   failed, disconnected, superseded or different-session turns cannot carry a

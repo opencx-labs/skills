@@ -219,6 +219,17 @@ initialized core context. Do not reinitialize on every route change.
   starts tracking later replies. Newly created sessions enter loaded history
   immediately, before the next poll. Do not gate visibility reporting on
   `useUnread().count`.
+  From 5.16.4, also mount `useUnreadTranscript(scrollRef, ready)` on the
+  transcript scroller and render its returned ref on a one-pixel element after
+  the last reply. Set `ready` to false while an overlay hides history. Only
+  rendered replies at the visible bottom are acknowledged. Custom filtered
+  renderers and native shells use
+  `setViewingSessionId(sessionId, lastVisibleMessageUuid)` with the last
+  server-persisted public AI, agent or workflow reply ID; pass a null message
+  ID if none is visible, and a null session ID when hidden. Do not report a
+  customer message or a client-generated placeholder ID. Omitting the boundary
+  retains legacy session-level reads and cannot protect unseen replies from
+  being excluded by Guaranteed Delivery.
 - **Macro options (5.2.0+):** read an `AGENT` message's `messageOptions` and send
   `{ content: option.label, optionReply: { messageId: message.id, optionId: option.id } }`
   through `useMessages().sendMessage`. Only the newest unpicked options message
