@@ -268,7 +268,9 @@ belongs in a browser callback or widget configuration.
 ## Add voice calling when requested
 
 Widget 5.16.1 supports `voice: { getToken, agentName?, greeting? }` in the
-script embed and stock React UI. Check [Widget configuration](https://docs.open.cx/widget/configuration#add-voice-calling)
+script embed and stock React UI. From 5.17.0, `voice.orb: 'dots'` shows a field
+of dots at the centre of the call screen instead of the default `'liquid'` orb.
+Check [Widget configuration](https://docs.open.cx/widget/configuration#add-voice-calling)
 and the [Voice SDK guide](https://docs.open.cx/phone/voice-sdk) before enabling it.
 Use the host app's authenticated server to obtain short-lived call credentials.
 Forward `requestId` and `signal` from `getToken`, and keep the permanent API
