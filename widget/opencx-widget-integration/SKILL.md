@@ -344,7 +344,7 @@ Forward `requestId` and `signal` from `getToken`, and keep the permanent API
 key server-side. The script embed also exposes
 `window.openCXWidget.startVoiceCall()` for a user gesture after initialization.
 Check microphone denial, mute, hangup, and transcript display. The transcript
-shown in chat after hangup does not persist there across reloads.
+shown in chat after hangup does not persist there across reloads. From 5.19.0, set `voice.orb: 'matrix'` for the square-grid call visualization.
 
 ## Verify the integration
 
